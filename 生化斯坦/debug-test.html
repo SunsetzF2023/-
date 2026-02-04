@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块测试</title>
+</head>
+<body>
+    <h1>模块加载测试</h1>
+    <div id="output"></div>
+    
+    <script type="module">
+        try {
+            import('./src/data/constants.js').then(constants => {
+                console.log('constants.js 加载成功', constants);
+                document.getElementById('output').innerHTML += '<p>✅ constants.js 加载成功</p>';
+                
+                return import('./src/state.js');
+            }).then(state => {
+                console.log('state.js 加载成功', state);
+                document.getElementById('output').innerHTML += '<p>✅ state.js 加载成功</p>';
+                
+                return import('./src/models/Disciple.js');
+            }).then(Disciple => {
+                console.log('Disciple.js 加载成功', Disciple);
+                document.getElementById('output').innerHTML += '<p>✅ Disciple.js 加载成功</p>';
+                
+                return import('./src/utils/ui.js');
+            }).then(ui => {
+                console.log('ui.js 加载成功', ui);
+                document.getElementById('output').innerHTML += '<p>✅ ui.js 加载成功</p>';
+                
+                return import('./src/main.js');
+            }).then(main => {
+                console.log('main.js 加载成功', main);
+                document.getElementById('output').innerHTML += '<p>✅ main.js 加载成功</p>';
+                document.getElementById('output').innerHTML += '<h2>🎉 所有模块加载成功！</h2>';
+            }).catch(error => {
+                console.error('模块加载失败:', error);
+                document.getElementById('output').innerHTML += `<p>❌ 模块加载失败: ${error.message}</p>`;
+            });
+        } catch (error) {
+            console.error('初始化错误:', error);
+            document.getElementById('output').innerHTML += `<p>❌ 初始化错误: ${error.message}</p>`;
+        }
+    </script>
+</body>
+</html>

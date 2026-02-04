@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事件系统测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">事件系统配置测试</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试事件系统配置...</p>
+    </div>
+    
+    <script type="module">
+        import('./src/data/constants.js').then(constants => {
+            let output = '<h3 class="text-lg font-bold mb-2">事件系统配置：</h3>';
+            
+            // 踢馆配置
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-yellow-400">踢馆系统配置</div>
+                    <div class="text-sm">冷却时间: ${constants.INVASION_CONFIG.BASE_COOLDOWN / 1000}秒</div>
+                    <div class="text-sm">最小声望: ${constants.INVASION_CONFIG.MIN_REPUTATION}</div>
+                    <div class="text-sm">成功奖励: 声望${constants.INVASION_CONFIG.SUCCESS_REWARD.reputation[0]}-${constants.INVASION_CONFIG.SUCCESS_REWARD.reputation[1]}, 灵石${constants.INVASION_CONFIG.SUCCESS_REWARD.spiritStones[0]}-${constants.INVASION_CONFIG.SUCCESS_REWARD.spiritStones[1]}</div>
+                    <div class="text-sm">失败惩罚: 声望${constants.INVASION_CONFIG.FAILURE_PENALTY.reputation[0]}-${constants.INVASION_CONFIG.FAILURE_PENALTY.reputation[1]}, 灵石${constants.INVASION_CONFIG.FAILURE_PENALTY.spiritStones[0]}-${constants.INVASION_CONFIG.FAILURE_PENALTY.spiritStones[1]}</div>
+                </div>
+            `;
+            
+            // 宗门升级配置
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-purple-400">宗门升级配置</div>
+                    <div class="text-sm">Lv.1→Lv.2: 声望${constants.SECT_UPGRADE_REQUIREMENTS[2].reputation}, 弟子${constants.SECT_UPGRADE_REQUIREMENTS[2].disciples}人</div>
+                    <div class="text-sm">Lv.2→Lv.3: 声望${constants.SECT_UPGRADE_REQUIREMENTS[3].reputation}, 弟子${constants.SECT_UPGRADE_REQUIREMENTS[3].disciples}人</div>
+                    <div class="text-sm">Lv.3→Lv.4: 声望${constants.SECT_UPGRADE_REQUIREMENTS[4].reputation}, 弟子${constants.SECT_UPGRADE_REQUIREMENTS[4].disciples}人</div>
+                    <div class="text-sm">Lv.4→Lv.5: 声望${constants.SECT_UPGRADE_REQUIREMENTS[5].reputation}, 弟子${constants.SECT_UPGRADE_REQUIREMENTS[5].disciples}人</div>
+                </div>
+            `;
+            
+            // 集体事件
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-green-400">集体事件列表</div>
+            `;
+            
+            constants.COLLECTIVE_EVENTS.forEach(event => {
+                output += `
+                    <div class="text-sm ml-2 mb-1">
+                        <span class="text-yellow-300">${event.name}</span> (${event.difficulty}) - ${event.description}
+                    </div>
+                `;
+            });
+            
+            output += '</div>';
+            
+            // 踢馆宗门
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-red-400">踢馆宗门列表</div>
+            `;
+            
+            constants.INVADING_SECTS.forEach(sect => {
+                output += `
+                    <div class="text-sm ml-2 mb-1">
+                        <span class="text-yellow-300">${sect.name}</span> (强度: ${sect.strength}) - ${sect.description}
+                    </div>
+                `;
+            });
+            
+            output += '</div>';
+            
+            document.getElementById('test-output').innerHTML = output;
+            
+        }).catch(error => {
+            document.getElementById('test-output').innerHTML = `<p style="color: red;">❌ 加载失败: ${error.message}</p>`;
+            console.error('加载失败:', error);
+        });
+    </script>
+</body>
+</html>

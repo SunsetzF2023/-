@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>往昔录系统测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">往昔录系统测试</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试往昔录功能...</p>
+    </div>
+    
+    <script type="module">
+        // 模拟往昔录数据
+        const mockDeadDisciples = [
+            {
+                name: '张三',
+                realm: '筑基期',
+                cultivation: 75,
+                spiritRoot: '火',
+                talent: 85.5,
+                organization: 'INNER',
+                deathDate: Date.now() - 86400000, // 1天前
+                deathReason: {
+                    type: '战死',
+                    description: '在执行暗杀任务时不幸战死'
+                }
+            },
+            {
+                name: '李四',
+                realm: '炼气期',
+                cultivation: 45,
+                spiritRoot: '水',
+                talent: 62.3,
+                organization: 'OUTER',
+                deathDate: Date.now() - 172800000, // 2天前
+                deathReason: {
+                    type: '叛逃',
+                    description: '忠诚度耗尽，背叛宗门离去'
+                }
+            },
+            {
+                name: '王五',
+                realm: '金丹期',
+                cultivation: 90,
+                spiritRoot: '雷',
+                talent: 95.8,
+                organization: 'ELITE',
+                deathDate: Date.now() - 259200000, // 3天前
+                deathReason: {
+                    type: '逐出',
+                    description: '因不敬师长或违反门规被逐出宗门'
+                }
+            }
+        ];
+
+        // 模拟组织架构数据
+        const SECT_ORGANIZATION = {
+            MORTAL: { name: '杂役弟子' },
+            OUTER: { name: '外门弟子' },
+            INNER: { name: '内门弟子' },
+            ELITE: { name: '精英弟子' },
+            ELDER: { name: '长老' }
+        };
+
+        function createPastRecordCard(disciple) {
+            const deathReason = disciple.deathReason;
+            const deathDate = new Date(disciple.deathDate).toLocaleDateString();
+            
+            return `
+                <div class="p-4 bg-slate-800 rounded border border-slate-600">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <h4 class="font-bold text-gray-400">${disciple.name}</h4>
+                                <span class="ml-2 px-2 py-1 bg-red-900 text-red-300 text-xs rounded">${deathReason.type}</span>
+                            </div>
+                            <div class="text-sm text-gray-300 mb-2">
+                                <div>最终境界: ${disciple.realm} (${disciple.cultivation}%)</div>
+                                <div>灵根: ${disciple.spiritRoot} | 天赋: ${disciple.talent.toFixed(1)}</div>
+                                <div>原职位: ${SECT_ORGANIZATION[disciple.organization]?.name || '外门弟子'}</div>
+                            </div>
+                            <div class="text-xs text-gray-400">
+                                <div>离去时间: ${deathDate}</div>
+                                <div>详情: ${deathReason.description}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let output = '<h3 class="text-lg font-bold mb-2">往昔录预览：</h3>';
+        
+        if (mockDeadDisciples.length === 0) {
+            output += '<div class="text-center text-gray-400 py-8">暂无往昔记录</div>';
+        } else {
+            mockDeadDisciples.forEach(disciple => {
+                output += createPastRecordCard(disciple);
+            });
+        }
+
+        output += `
+            <div class="mt-6 p-3 bg-slate-700 rounded">
+                <h4 class="font-bold text-yellow-400 mb-2">系统说明：</h4>
+                <div class="text-sm text-gray-300">
+                    <div>• 死去的弟子不再显示在主弟子列表中</div>
+                    <div>• 可以通过"往昔录"按钮查看所有离去的弟子</div>
+                    <div>• 记录包括死亡原因、时间和最终状态</div>
+                    <div>• 支持多种死亡类型：战死、叛逃、逐出、身死</div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('test-output').innerHTML = output;
+    </script>
+</body>
+</html>

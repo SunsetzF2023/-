@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏启动测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .error { color: red; }
+        .success { color: green; }
+        .log { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>游戏启动测试</h1>
+    <div id="testResults"></div>
+    
+    <script type="module">
+        const results = document.getElementById('testResults');
+        
+        function log(message, isError = false) {
+            const div = document.createElement('div');
+            div.className = isError ? 'log error' : 'log success';
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        try {
+            log('开始测试模块导入...');
+            
+            // 测试常量导入
+            import('./src/data/constants.js').then(constants => {
+                log('✓ constants.js 导入成功');
+                
+                // 检查关键常量
+                const requiredConstants = ['SPECIAL_CONSTITUTIONS', 'FAMILY_BACKGROUNDS', 'INFLUENCE_LEVELS'];
+                requiredConstants.forEach(constName => {
+                    if (constants[constName]) {
+                        log(`✓ ${constName} 存在`);
+                    } else {
+                        log(`✗ ${constName} 不存在`, true);
+                    }
+                });
+                
+                // 测试Disciple类
+                return import('./src/models/Disciple.js');
+            }).then(DiscipleModule => {
+                log('✓ Disciple.js 导入成功');
+                
+                // 尝试创建弟子
+                try {
+                    const disciple = new DiscipleModule.Disciple();
+                    log(`✓ 成功创建弟子: ${disciple.name}`);
+                    log(`  体质: ${disciple.constitution.name}`);
+                    log(`  家世: ${disciple.familyBackground.name}`);
+                } catch (error) {
+                    log(`✗ 创建弟子失败: ${error.message}`, true);
+                }
+                
+                // 测试UI模块
+                return import('./src/utils/ui.js');
+            }).then(UIModule => {
+                log('✓ ui.js 导入成功');
+                
+                // 测试state模块
+                return import('./src/state.js');
+            }).then(StateModule => {
+                log('✓ state.js 导入成功');
+                
+                // 测试main模块
+                return import('./src/main.js');
+            }).then(MainModule => {
+                log('✓ main.js 导入成功');
+                log('🎉 所有模块导入测试通过！');
+            }).catch(error => {
+                log(`✗ 模块导入失败: ${error.message}`, true);
+                console.error(error);
+            });
+            
+        } catch (error) {
+            log(`✗ 测试失败: ${error.message}`, true);
+        }
+    </script>
+</body>
+</html>

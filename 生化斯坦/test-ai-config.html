@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI模型配置系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">🌟 AI模型配置系统</h1>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">🎯 双AI模型支持</h2>
+        <p class="text-sm text-gray-300 mb-2">现在支持阿里云千问和Claude 3.5，推荐使用免费的千问API！</p>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">🌟 阿里云千问（免费推荐）</h2>
+        <div class="space-y-3 text-sm">
+            <div class="text-green-400">✅ 免费额度充足</div>
+            <div class="text-green-400">✅ 中文优化，更适合修仙世界观</div>
+            <div class="text-green-400">✅ 无CORS跨域问题</div>
+            <div class="text-green-400">✅ 支持多种模型：Turbo、Plus、Max</div>
+            <div class="text-green-400">✅ 新用户有大量免费额度</div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">🧠 Claude 3.5（付费）</h2>
+        <div class="space-y-3 text-sm">
+            <div class="text-purple-400">✅ 智能回复质量更高</div>
+            <div class="text-purple-400">✅ 英文模型，理解能力强</div>
+            <div class="text-purple-400">⚠️ 需要付费，按使用量计费</div>
+            <div class="text-purple-400">⚠️ 可能有CORS跨域问题</div>
+            <div class="text-purple-400">⚠️ 需要代理或插件</div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">🔑 获取千问API Key步骤</h2>
+        <div class="space-y-2 text-sm">
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-green-400">步骤1：访问阿里云DashScope</div>
+                <div class="text-gray-300">打开浏览器，访问：<a href="https://dashscope.aliyuncs.com" target="_blank" class="text-blue-400 hover:underline">https://dashscope.aliyuncs.com</a></div>
+            </div>
+            
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-green-400">步骤2：注册/登录</div>
+                <div class="text-gray-300">使用阿里云账号登录，如果没有账号可以免费注册</div>
+            </div>
+            
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-green-400">步骤3：进入API-KEY管理</div>
+                <div class="text-gray-300">在控制台左侧菜单找到"API-KEY管理"</div>
+            </div>
+            
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-green-400">步骤4：创建API Key</div>
+                <div class="text-gray-300">点击"创建API Key"，选择"通用文本生成"服务</div>
+            </div>
+            
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-green-400">步骤5：复制API Key</div>
+                <div class="text-gray-300">复制生成的API Key（格式：sk-...）</div>
+            </div>
+            
+            <div class="p-3 bg-green-900 rounded text-green-300">
+                <div class="font-bold">💰 免费额度说明：</div>
+                <div>• 新用户通常有100万tokens免费额度</div>
+                <div>• 每月还有一定额度的免费调用</div>
+                <div>• 足够日常游戏使用</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">⚙️ 配置界面特性</h2>
+        <div class="space-y-2 text-sm">
+            <div class="text-cyan-400">• 🎯 AI提供商选择：千问/Claude一键切换</div>
+            <div class="text-cyan-400">• 🔑 安全存储：API Key存入localStorage</div>
+            <div class="text-cyan-400">• 🧪 实时测试：配置后立即测试连接</div>
+            <div class="text-cyan-400">• 📊 模型选择：支持多种模型变体</div>
+            <div class="text-cyan-400">• ⚙️ 参数调整：自定义token数量</div>
+            <div class="text-cyan-400">• 🔄 一键切换：随时更换AI提供商</div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">🎮 使用方法</h2>
+        <div class="space-y-2 text-sm">
+            <div class="text-yellow-400">1. 点击弟子详情页的"🧠 神识传音"按钮</div>
+            <div class="text-yellow-400">2. 首次使用点击"⚙️ 配置AI模型"</div>
+            <div class="text-yellow-400">3. 选择"🌟 阿里云千问"（推荐）</div>
+            <div class="text-yellow-400">4. 按照步骤获取并输入API Key</div>
+            <div class="text-yellow-400">5. 测试连接成功后开始传音</div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded">
+        <h2 class="text-lg font-bold mb-2">💡 推荐配置</h2>
+        <div class="p-4 bg-green-900 rounded text-green-300">
+            <div class="font-bold mb-2">🌟 千问配置（推荐）：</div>
+            <div class="space-y-1 text-sm">
+                <div>• API Key：从DashScope获取（sk-开头）</div>
+                <div>• 模型：qwen-turbo（性价比最高）</div>
+                <div>• Max Tokens：100（控制成本）</div>
+                <div>• 免费额度：足够日常使用</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded">
+        <h2 class="text-lg font-bold mb-2">🎯 对比优势</h2>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-green-400">千问优势</div>
+                <div class="text-gray-300 space-y-1">
+                    <div>• 完全免费</div>
+                    <div>• 中文优化</div>
+                    <div>• 无跨域问题</div>
+                    <div>• 国内访问快</div>
+                    <div>• 支持多种模型</div>
+                </div>
+            </div>
+            
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-purple-400">Claude优势</div>
+                <div class="text-gray-300 space-y-1">
+                    <div>• 智能更高</div>
+                    <div>• 理解能力强</div>
+                    <div>• 回复更自然</div>
+                    <div>• 英文语境好</div>
+                    <div>• 创造力强</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4 text-center text-gray-400 text-sm">
+        <p>💡 强烈推荐使用阿里云千问API，免费且稳定！</p>
+        <p>💡 配置完成后，弟子们将拥有真正的AI大脑！</p>
+        <p>💡 神识传音让老祖与弟子的交流达到前所未有的真实感！</p>
+    </div>
+</body>
+</html>

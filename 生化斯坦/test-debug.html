@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天送礼调试测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">🔧 聊天送礼调试测试</h1>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">调试步骤：</h2>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+            <li>打开浏览器控制台（F12）</li>
+            <li>刷新主游戏页面</li>
+            <li>点击任意弟子的卡片查看详情</li>
+            <li>查看控制台是否有调试信息</li>
+            <li>点击"💬 聊天"按钮，查看是否弹出对话框</li>
+            <li>点击"🎁 送礼"按钮，查看是否弹出礼物选择</li>
+        </ol>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">预期结果：</h2>
+        <div class="space-y-2 text-sm">
+            <div class="text-green-400">✅ 控制台显示：显示聊天对话框 [弟子名] [性格信息]</div>
+            <div class="text-green-400">✅ 弹出聊天对话框，可以输入消息</div>
+            <div class="text-green-400">✅ AI会根据性格回复不同内容</div>
+            <div class="text-green-400">✅ 控制台显示：显示送礼对话框 [弟子名] [灵石数量]</div>
+            <div class="text-green-400">✅ 弹出礼物选择界面</div>
+            <div class="text-green-400">✅ 送礼后好感度增加</div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">如果没反应，检查：</h2>
+        <div class="space-y-2 text-sm">
+            <div class="text-yellow-400">⚠️ 控制台是否有错误信息</div>
+            <div class="text-yellow-400">⚠️ 弟子是否存活（alive=true）</div>
+            <div class="text-yellow-400">⚠️ 按钮ID是否正确（应该包含弟子ID）</div>
+            <div class="text-yellow-400">⚠️ Disciple模型是否正确加载</div>
+        </div>
+    </div>
+    
+    <div class="bg-slate-800 p-4 rounded">
+        <h2 class="text-lg font-bold mb-2">AI性格示例：</h2>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-2 bg-slate-700 rounded">
+                <div class="font-bold text-blue-400">温柔型</div>
+                <div class="text-gray-300">"老祖辛苦了，要注意身体啊。"</div>
+            </div>
+            <div class="p-2 bg-slate-700 rounded">
+                <div class="font-bold text-purple-400">高傲型</div>
+                <div class="text-gray-300">"哼，老祖说的话弟子记下了。"</div>
+            </div>
+            <div class="p-2 bg-slate-700 rounded">
+                <div class="font-bold text-pink-400">害羞型</div>
+                <div class="text-gray-300">"老、老祖...弟子...弟子在听..."</div>
+            </div>
+            <div class="p-2 bg-slate-700 rounded">
+                <div class="font-bold text-yellow-400">活泼型</div>
+                <div class="text-gray-300">"老祖老祖！弟子今天修炼又有进步了！"</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4 text-center text-gray-400 text-sm">
+        <p>💡 提示：每个弟子都有独特的AI性格，会根据好感度调整回复语气</p>
+        <p>💡 提示：好感度越高，回复越亲密（带表情符号）</p>
+    </div>
+</body>
+</html>

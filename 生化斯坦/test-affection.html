@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好感度与AI对话系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">💕 好感度与AI对话系统</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试好感度系统和AI对话功能...</p>
+    </div>
+    
+    <script type="module">
+        let output = '<h3 class="text-lg font-bold mb-2">💕 好感度系统：</h3>';
+        
+        output += `
+            <div class="p-3 bg-slate-700 rounded mb-2">
+                <div class="font-bold text-pink-400">好感度等级</div>
+                <div class="text-sm text-gray-300">通过聊天和送礼提升与弟子的感情</div>
+                <div class="text-xs text-pink-300">• 陌生人(0-19) → 熟悉(20-39) → 友好(40-59)</div>
+                <div class="text-xs text-pink-300">• 亲近(60-79) → 倾心(80-99) → 深爱(100)</div>
+                <div class="text-xs text-green-400">• 好感度达到80倾心才能迎娶为道侣</div>
+            </div>
+        `;
+        
+        output += '<h3 class="text-lg font-bold mb-2 mt-4">🤖 AI对话系统：</h3>';
+        
+        const personalities = [
+            {
+                type: 'gentle',
+                name: '温柔型',
+                traits: ['善良', '体贴', '温柔', '细心'],
+                example: '老祖辛苦了，要注意身体啊。弟子很担心您的健康。'
+            },
+            {
+                type: 'proud',
+                name: '高傲型',
+                traits: ['骄傲', '自信', '强势', '独立'],
+                example: '哼，老祖说的话弟子记下了。不过弟子的修炼方法也不差。'
+            },
+            {
+                type: 'shy',
+                name: '害羞型',
+                traits: ['内向', '害羞', '敏感', '纯真'],
+                example: '老、老祖...弟子...弟子在听...'
+            },
+            {
+                type: 'lively',
+                name: '活泼型',
+                traits: ['开朗', '活泼', '好奇', '热情'],
+                example: '老祖老祖！弟子今天修炼又有进步了！您看！'
+            },
+            {
+                type: 'cold',
+                name: '冷漠型',
+                traits: ['冷漠', '理性', '独立', '神秘'],
+                example: '嗯。知道了。'
+            },
+            {
+                type: 'cunning',
+                name: '狡黠型',
+                traits: ['聪明', '狡黠', '机智', '调皮'],
+                example: '嘿嘿，老祖，弟子有个小秘密想告诉您...'
+            }
+        ];
+        
+        personalities.forEach(personality => {
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="flex items-center mb-2">
+                        <span class="font-bold text-blue-400">${personality.name}</span>
+                        <span class="ml-2 text-xs text-gray-400">${personality.traits.join('、')}</span>
+                    </div>
+                    <div class="text-sm text-gray-300 italic">"${personality.example}"</div>
+                </div>
+            `;
+        });
+        
+        output += '<h3 class="text-lg font-bold mb-2 mt-4">🎁 礼物系统：</h3>';
+        
+        const gifts = [
+            { name: '灵花', affection: 5, cost: 10 },
+            { name: '灵果', affection: 8, cost: 20 },
+            { name: '灵茶', affection: 6, cost: 15 },
+            { name: '灵玉', affection: 12, cost: 50 },
+            { name: '丹药', affection: 15, cost: 80 },
+            { name: '法器', affection: 20, cost: 150 },
+            { name: '功法秘籍', affection: 25, cost: 200 }
+        ];
+        
+        output += `
+            <div class="p-3 bg-slate-700 rounded mb-2">
+                <div class="font-bold text-yellow-400">礼物列表</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+        `;
+        
+        gifts.forEach(gift => {
+            output += `
+                <div class="text-gray-300">
+                    ${gift.name}: 好感度+${gift.affection}, 消耗${gift.cost}灵石
+                </div>
+            `;
+        });
+        
+        output += `
+                </div>
+            </div>
+        `;
+        
+        output += '<h3 class="text-lg font-bold mb-2 mt-4">🎮 使用方法：</h3>';
+        
+        output += `
+            <div class="p-3 bg-slate-700 rounded mb-2">
+                <div class="font-bold text-yellow-400">培养感情步骤</div>
+                <div class="text-sm text-gray-300">
+                    <div>1. 点击弟子详情查看好感度和性格</div>
+                    <div>2. 点击"💬 聊天"与弟子对话，增加1-3好感度</div>
+                    <div>3. 点击"🎁 送礼"赠送礼物，增加5-25好感度</div>
+                    <div>4. 好感度达到80倾心后可以迎娶为道侣</div>
+                    <div>5. 每个弟子都有独特的AI性格和回复方式</div>
+                </div>
+            </div>
+            
+            <div class="p-3 bg-purple-900 rounded">
+                <div class="font-bold text-purple-300">💡 老祖策略建议：</div>
+                <div class="text-sm text-purple-200">
+                    <div>• 先聊天了解弟子性格，投其所好</div>
+                    <div>• 选择合适的礼物，性价比最高</div>
+                    <div>• 不同性格的弟子回复方式不同</div>
+                    <div>• 好感度越高，回复越亲密（带表情符号）</div>
+                    <div>• 迎娶前一定要把好感度刷到80以上</div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('test-output').innerHTML = output;
+    </script>
+</body>
+</html>

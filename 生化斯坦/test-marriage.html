@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老祖迎娶与改名系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">💑 老祖迎娶与改名系统</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试老祖迎娶女弟子和改名功能...</p>
+    </div>
+    
+    <script type="module">
+        let output = '<h3 class="text-lg font-bold mb-2">✏️ 弟子改名系统：</h3>';
+        
+        output += `
+            <div class="p-3 bg-slate-700 rounded mb-2">
+                <div class="font-bold text-indigo-400">自定义改名</div>
+                <div class="text-sm text-gray-300">老祖可以随意给弟子改名，彰显个人喜好</div>
+                <div class="text-xs text-green-400">• 点击弟子详情中的"改名"按钮</div>
+                <div class="text-xs text-green-400">• 输入新名字，立即生效</div>
+                <div class="text-xs text-green-400">• 改名记录会显示在日志中</div>
+                <div class="text-xs text-green-400">• 可以改成任何你喜欢的名字</div>
+            </div>
+        `;
+        
+        output += '<h3 class="text-lg font-bold mb-2 mt-4">💑 老祖迎娶系统：</h3>';
+        
+        output += `
+            <div class="p-3 bg-purple-900 rounded mb-2">
+                <div class="font-bold text-purple-300">迎娶女弟子为道侣</div>
+                <div class="text-sm text-purple-200">老祖可以亲自迎娶任何女弟子为道侣</div>
+                <div class="text-xs text-pink-300">• 女弟子显示"迎娶为道侣"按钮（紫色）</div>
+                <div class="text-xs text-pink-300">• 男弟子显示"安排道侣"按钮（粉色）</div>
+                <div class="text-xs text-pink-300">• 迎娶后女弟子忠诚度直接满值（100）</div>
+                <div class="text-xs text-pink-300">• 主界面显示老祖的道侣信息</div>
+                <div class="text-xs text-pink-300">• 成为道侣的弟子会显示配偶信息</div>
+            </div>
+        `;
+        
+        output += '<h3 class="text-lg font-bold mb-2 mt-4">🎮 使用方法：</h3>';
+        
+        output += `
+            <div class="p-3 bg-slate-700 rounded mb-2">
+                <div class="font-bold text-yellow-400">改名操作</div>
+                <div class="text-sm text-gray-300">
+                    1. 点击任何弟子的卡片查看详情<br>
+                    2. 在操作区域点击"✏️ 改名"按钮<br>
+                    3. 输入新名字并确认<br>
+                    4. 弟子名字立即更新，日志记录改名信息
+                </div>
+            </div>
+            
+            <div class="p-3 bg-purple-700 rounded mb-2">
+                <div class="font-bold text-pink-400">迎娶操作</div>
+                <div class="text-sm text-purple-200">
+                    1. 点击女弟子的卡片查看详情<br>
+                    2. 在操作区域点击"💑 迎娶为道侣"按钮<br>
+                    3. 确认迎娶<br>
+                    4. 女弟子成为老祖道侣，忠诚度满值<br>
+                    5. 主界面显示道侣信息
+                </div>
+            </div>
+        `;
+        
+        output += '<h3 class="text-lg font-bold mb-2 mt-4">🌟 特殊效果：</h3>';
+        
+        output += `
+            <div class="p-3 bg-slate-700 rounded">
+                <div class="font-bold text-yellow-400">老祖特权体现</div>
+                <div class="text-sm text-gray-300">
+                    <div>• <strong>绝对控制权</strong>：想改谁名字就改谁名字</div>
+                    <div>• <strong>迎娶特权</strong>：可以迎娶任何女弟子</div>
+                    <div>• <strong>忠诚保证</strong>：迎娶的道侣忠诚度直接满值</div>
+                    <div>• <strong>身份象征</strong>：主界面显示道侣信息</div>
+                    <div>• <strong>情感纽带</strong>：道侣关系永久记录</div>
+                </div>
+            </div>
+            
+            <div class="mt-4 p-3 bg-pink-900 rounded">
+                <div class="font-bold text-pink-300">💕 温馨提示：</div>
+                <div class="text-sm text-pink-200">
+                    <div>• 老祖可以同时迎娶多个女弟子（古代修仙世界设定）</div>
+                    <div>• 道侣关系不可解除，请谨慎选择</div>
+                    <div>• 成为道侣的弟子会更加忠诚</div>
+                    <div>• 改名功能可以用来给弟子起更有意义的名字</div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('test-output').innerHTML = output;
+    </script>
+</body>
+</html>

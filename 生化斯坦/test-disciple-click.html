@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弟子点击测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">弟子点击测试</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>点击下面的弟子卡片测试...</p>
+    </div>
+    
+    <div id="disciple-list" class="space-y-2">
+        <!-- 弟子卡片将在这里生成 -->
+    </div>
+    
+    <!-- 弟子详情模态框 -->
+    <div id="discipleModal" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+        <div class="bg-slate-900 ancient-border rounded-lg p-6 max-w-2xl w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-amber-200">弟子详情</h2>
+                <button id="closeDiscipleModal" class="text-amber-300 hover:text-amber-200 text-2xl">&times;</button>
+            </div>
+            <div id="discipleDetails">
+                <!-- 弟子详情将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        import('./src/utils/ui.js').then(ui => {
+            // 创建测试弟子
+            const testDisciple = {
+                id: 1,
+                name: '测试弟子',
+                gender: '男',
+                age: 25,
+                realm: '炼气一层',
+                spiritRoot: '金',
+                talent: 50,
+                loyalty: 80,
+                alive: true,
+                injured: false,
+                onTask: false,
+                constitution: { name: '凡体', description: '普通人的体质' },
+                personality: '正直',
+                appearance: '面容清秀'
+            };
+            
+            // 创建弟子卡片
+            const card = document.createElement('div');
+            card.className = 'disciple-card p-3 bg-slate-800 rounded ancient-border cursor-pointer';
+            card.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <div class="text-emerald-400">
+                        <div class="font-bold">${testDisciple.name}</div>
+                        <div class="text-xs">${testDisciple.realm} | ${testDisciple.spiritRoot}灵根</div>
+                        <div class="text-xs">天赋: ${testDisciple.talent.toFixed(1)} | 忠诚: ${testDisciple.loyalty}</div>
+                    </div>
+                    <div class="text-xs text-amber-300">健康</div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => {
+                document.getElementById('test-output').innerHTML = '<p style="color: green;">✅ 弟子卡片点击成功！</p>';
+                ui.showDiscipleDetails(testDisciple, {});
+            });
+            
+            document.getElementById('disciple-list').appendChild(card);
+            
+            // 设置关闭按钮
+            document.getElementById('closeDiscipleModal').onclick = () => {
+                document.getElementById('discipleModal').classList.add('hidden');
+            };
+            
+        }).catch(error => {
+            document.getElementById('test-output').innerHTML = `<p style="color: red;">❌ 加载失败: ${error.message}</p>`;
+            console.error('加载失败:', error);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>战力计算测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">战力计算测试</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试各种弟子的战力计算...</p>
+    </div>
+    
+    <script type="module">
+        import('./src/utils/ui.js').then(ui => {
+            const testCases = [
+                {
+                    name: '普通炼气弟子',
+                    realm: '炼气三层',
+                    talent: 50,
+                    cultivation: 50,
+                    loyalty: 80,
+                    alive: true,
+                    constitution: { name: '凡体', combat: 1.0 }
+                },
+                {
+                    name: '天才筑基弟子',
+                    realm: '筑基一层',
+                    talent: 85,
+                    cultivation: 80,
+                    loyalty: 90,
+                    alive: true,
+                    constitution: { name: '灵体', combat: 1.3 }
+                },
+                {
+                    name: '金丹高手',
+                    realm: '金丹一层',
+                    talent: 75,
+                    cultivation: 90,
+                    loyalty: 95,
+                    alive: true,
+                    constitution: { name: '剑体', combat: 1.3 }
+                },
+                {
+                    name: '元婴老祖',
+                    realm: '元婴一层',
+                    talent: 90,
+                    cultivation: 95,
+                    loyalty: 100,
+                    alive: true,
+                    constitution: { name: '仙体', combat: 1.6 }
+                }
+            ];
+            
+            let output = '<h3 class="text-lg font-bold mb-2">战力计算结果：</h3>';
+            
+            testCases.forEach(testCase => {
+                const power = ui.calculateCombatPower(testCase);
+                output += `
+                    <div class="p-3 bg-slate-700 rounded mb-2">
+                        <div class="font-bold">${testCase.name}</div>
+                        <div class="text-sm">境界: ${testCase.realm} | 天赋: ${testCase.talent}</div>
+                        <div class="text-lg text-red-400 font-bold">战力: ${power}</div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('test-output').innerHTML = output;
+            
+        }).catch(error => {
+            document.getElementById('test-output').innerHTML = `<p style="color: red;">❌ 加载失败: ${error.message}</p>`;
+            console.error('加载失败:', error);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老祖特权与弟子冲突测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">👑 老祖特权与弟子冲突系统</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试老祖特权和弟子冲突系统...</p>
+    </div>
+    
+    <script type="module">
+        import('./src/data/constants.js').then(constants => {
+            let output = '<h3 class="text-lg font-bold mb-2">👑 老祖特权系统：</h3>';
+            
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-yellow-400">晋升特权</div>
+                    <div class="text-sm text-gray-300">老祖可以随意晋升任何弟子，无需忠诚度和修为要求</div>
+                    <div class="text-xs text-green-400">• 只要不是最高级（长老）就能晋升</div>
+                    <div class="text-xs text-green-400">• 晋升后弟子忠诚度+10</div>
+                    <div class="text-xs text-green-400">• 显示"老祖特权：可直接晋升"提示</div>
+                </div>
+            `;
+            
+            output += '<h3 class="text-lg font-bold mb-2 mt-4">⚔️ 弟子冲突事件：</h3>';
+            
+            const conflictEvents = [
+                {
+                    icon: '🦹',
+                    title: '霸凌事件',
+                    description: '高等级弟子欺负低等级弟子',
+                    chance: '10%',
+                    effects: '霸凌者忠诚+5，受害者忠诚-10，30%概率受伤'
+                },
+                {
+                    icon: '⚔️',
+                    title: '挑衅挑战',
+                    description: '弟子之间发生争执，要求比试',
+                    chance: '8%',
+                    effects: '胜利者忠诚+10修为+5，失败者忠诚-5，50%概率受伤'
+                },
+                {
+                    icon: '💕',
+                    title: '勾搭事件',
+                    description: '弟子之间产生情愫，暗中往来',
+                    chance: '12%',
+                    effects: '参与者忠诚+15修为+3'
+                },
+                {
+                    icon: '🗡️',
+                    title: '暗中破坏',
+                    description: '弟子暗中破坏竞争对手的修炼',
+                    chance: '5%',
+                    effects: '破坏者忠诚-20，受害者忠诚-15，40%概率受伤'
+                },
+                {
+                    icon: '🤝',
+                    title: '结成联盟',
+                    description: '弟子之间结成小团体，互相扶持',
+                    chance: '15%',
+                    effects: '成员忠诚+8修为+2'
+                }
+            ];
+            
+            conflictEvents.forEach(event => {
+                output += `
+                    <div class="p-3 bg-slate-700 rounded mb-2">
+                        <div class="flex items-center mb-2">
+                            <span class="text-2xl mr-2">${event.icon}</span>
+                            <div>
+                                <div class="font-bold text-orange-400">${event.title}</div>
+                                <div class="text-xs text-gray-400">触发概率: ${event.chance}</div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-300 mb-1">${event.description}</div>
+                        <div class="text-xs text-blue-300">效果: ${event.effects}</div>
+                    </div>
+                `;
+            });
+            
+            output += `
+                <div class="mt-6 p-3 bg-slate-700 rounded">
+                    <h4 class="font-bold text-yellow-400 mb-2">🎮 游戏机制说明：</h4>
+                    <div class="text-sm text-gray-300">
+                        <div>• <strong>老祖权威</strong>：想晋升谁就晋升谁，无需任何条件限制</div>
+                        <div>• <strong>随机冲突</strong>：每60秒检查一次，根据概率触发冲突事件</div>
+                        <div>• <strong>动态平衡</strong>：冲突会影响弟子忠诚度和修为</div>
+                        <div>• <strong>真实体验</strong>：弟子不再是机器人，会有自己的恩怨情仇</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-purple-900 rounded">
+                    <h4 class="font-bold text-purple-300 mb-2">💡 老祖策略建议：</h4>
+                    <div class="text-sm text-purple-200">
+                        <div>• 善用晋升特权奖励忠诚的弟子</div>
+                        <div>• 及时处理冲突，维护宗门和谐</div>
+                        <div>• 利用联盟事件培养弟子关系</div>
+                        <div>• 警惕霸凌和破坏事件，及时干预</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('test-output').innerHTML = output;
+            
+        }).catch(error => {
+            document.getElementById('test-output').innerHTML = `<p style="color: red;">❌ 加载失败: ${error.message}</p>`;
+            console.error('加载失败:', error);
+        });
+    </script>
+</body>
+</html>

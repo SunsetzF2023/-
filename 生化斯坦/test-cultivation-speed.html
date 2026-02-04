@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修炼速度测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">修炼速度加成测试</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试不同品质弟子的修炼速度...</p>
+    </div>
+    
+    <script type="module">
+        import('./src/main.js').then(module => {
+            const game = new module.CultivationGame();
+            
+            const testCases = [
+                {
+                    name: '普通弟子',
+                    spiritRoot: '金',
+                    constitution: { name: '凡体', cultivation: 1.0 },
+                    talent: 50
+                },
+                {
+                    name: '优秀弟子',
+                    spiritRoot: '火',
+                    constitution: { name: '灵体', cultivation: 1.3 },
+                    talent: 75
+                },
+                {
+                    name: '天才弟子',
+                    spiritRoot: '雷',
+                    constitution: { name: '道体', cultivation: 1.5 },
+                    talent: 90
+                },
+                {
+                    name: '天命之子',
+                    spiritRoot: '光',
+                    constitution: { name: '仙体', cultivation: 1.6 },
+                    talent: 95
+                }
+            ];
+            
+            let output = '<h3 class="text-lg font-bold mb-2">修炼速度加成计算：</h3>';
+            
+            testCases.forEach(testCase => {
+                const spiritRootBonus = game.getSpiritRootBonus(testCase.spiritRoot);
+                const constitutionBonus = testCase.constitution.cultivation;
+                const talentBonus = 0.5 + (testCase.talent / 100);
+                const totalBonus = spiritRootBonus * constitutionBonus * talentBonus;
+                
+                const baseExperience = 5; // 基础修为
+                const actualExperience = Math.floor(baseExperience * totalBonus);
+                
+                output += `
+                    <div class="p-3 bg-slate-700 rounded mb-2">
+                        <div class="font-bold">${testCase.name}</div>
+                        <div class="text-sm">灵根: ${testCase.spiritRoot} (×${spiritRootBonus}) | 体质: ${testCase.constitution.name} (×${constitutionBonus}) | 天赋: ${testCase.talent} (×${talentBonus.toFixed(2)})</div>
+                        <div class="text-sm">总加成: ×${totalBonus.toFixed(2)}</div>
+                        <div class="text-lg text-green-400">基础${baseExperience}修为 → 实际${actualExperience}修为</div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('test-output').innerHTML = output;
+            
+        }).catch(error => {
+            document.getElementById('test-output').innerHTML = `<p style="color: red;">❌ 加载失败: ${error.message}</p>`;
+            console.error('加载失败:', error);
+        });
+    </script>
+</body>
+</html>

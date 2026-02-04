@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏状态调试</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #00ff00; }
+        .success { color: #00ff00; }
+        .error { color: #ff0000; }
+        .info { color: #ffff00; }
+        .debug { background: #2a2a2a; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; background: #444; color: white; border: none; cursor: pointer; }
+        button:hover { background: #666; }
+    </style>
+</head>
+<body>
+    <h1>游戏状态调试工具</h1>
+    <div id="results"></div>
+    
+    <div class="debug">
+        <h3>快速测试</h3>
+        <button onclick="testGameState()">测试游戏状态</button>
+        <button onclick="testDiscipleClick()">测试弟子点击</button>
+        <button onclick="testTaskAssign()">测试任务分配</button>
+        <button onclick="openMainGame()">打开主游戏</button>
+    </div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        function testGameState() {
+            log('测试游戏状态访问...', 'info');
+            
+            if (window.game) {
+                log('✓ window.game 存在', 'success');
+                if (window.game.gameState) {
+                    log('✓ window.game.gameState 存在', 'success');
+                    log(`  - 灵石: ${window.game.gameState.spiritStones}`, 'info');
+                    log(`  - 弟子数量: ${window.game.gameState.disciples.length}`, 'info');
+                    log(`  - 玩家境界: ${window.game.gameState.playerRealm}`, 'info');
+                } else {
+                    log('✗ window.game.gameState 不存在', 'error');
+                }
+            } else {
+                log('✗ window.game 不存在', 'error');
+                log('请先启动主游戏', 'info');
+            }
+        }
+        
+        function testDiscipleClick() {
+            log('测试弟子点击功能...', 'info');
+            
+            if (window.game && window.game.gameState) {
+                const disciples = window.game.gameState.disciples;
+                if (disciples.length > 0) {
+                    log(`✓ 找到 ${disciples.length} 个弟子`, 'success');
+                    const firstDisciple = disciples[0];
+                    log(`  - 第一个弟子: ${firstDisciple.name}`, 'info');
+                    log('  - 模拟点击弟子卡片', 'info');
+                    
+                    // 模拟点击
+                    try {
+                        if (window.showDiscipleDetails) {
+                            window.showDiscipleDetails(firstDisciple, window.game.gameState);
+                            log('✓ 弟子详情功能正常', 'success');
+                        } else {
+                            log('✗ showDiscipleDetails 函数不存在', 'error');
+                        }
+                    } catch (error) {
+                        log(`✗ 弟子详情错误: ${error.message}`, 'error');
+                    }
+                } else {
+                    log('✗ 没有找到弟子', 'error');
+                }
+            } else {
+                log('✗ 游戏状态不存在', 'error');
+            }
+        }
+        
+        function testTaskAssign() {
+            log('测试任务分配功能...', 'info');
+            
+            if (window.assignTask) {
+                log('✓ window.assignTask 函数存在', 'success');
+                log('  - 模拟分配任务 ID: 123', 'info');
+                
+                try {
+                    window.assignTask(123);
+                    log('✓ 任务分配调用成功', 'success');
+                } catch (error) {
+                    log(`✗ 任务分配错误: ${error.message}`, 'error');
+                }
+            } else {
+                log('✗ window.assignTask 函数不存在', 'error');
+            }
+        }
+        
+        function openMainGame() {
+            log('打开主游戏...', 'info');
+            window.open('/index.html', '_blank');
+        }
+        
+        // 页面加载后自动测试
+        window.addEventListener('load', () => {
+            log('调试页面加载完成', 'success');
+            log('点击上方按钮进行测试', 'info');
+            
+            // 延迟1秒后自动测试游戏状态
+            setTimeout(testGameState, 1000);
+        });
+    </script>
+</body>
+</html>

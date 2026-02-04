@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邪道系统测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-amber-200 min-h-screen p-4">
+    <h1 class="text-2xl font-bold mb-4">邪道系统配置测试</h1>
+    
+    <div id="test-output" class="bg-slate-800 p-4 rounded mb-4">
+        <p>测试邪道系统配置...</p>
+    </div>
+    
+    <script type="module">
+        import('./src/data/constants.js').then(constants => {
+            let output = '<h3 class="text-lg font-bold mb-2">邪道系统配置：</h3>';
+            
+            // 组织架构
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-purple-400">组织架构系统</div>
+            `;
+            
+            Object.entries(constants.SECT_ORGANIZATION).forEach(([key, org]) => {
+                output += `
+                    <div class="text-sm ml-2 mb-1">
+                        <span class="${org.color}">${org.name}</span> - ${org.description}
+                        <br><span class="text-xs text-gray-400">修炼加成: ×${org.benefits.cultivationBonus}, 忠诚加成: ×${org.benefits.loyaltyBonus}</span>
+                    </div>
+                `;
+            });
+            
+            output += '</div>';
+            
+            // 邪道任务
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-red-400">邪道任务列表</div>
+            `;
+            
+            constants.EVIL_TASKS.forEach(task => {
+                output += `
+                    <div class="text-sm ml-2 mb-2">
+                        <span class="text-red-300">${task.name}</span> (${task.difficulty})
+                        <br><span class="text-xs text-gray-300">${task.description}</span>
+                        <br><span class="text-xs text-yellow-300">奖励: 声望${task.rewards.reputation[0]}~${task.rewards.reputation[1]}, 魔业${task.rewards.evilKarma[0]}~${task.rewards.evilKarma[1]}</span>
+                    </div>
+                `;
+            });
+            
+            output += '</div>';
+            
+            // 魔功
+            output += `
+                <div class="p-3 bg-slate-700 rounded mb-2">
+                    <div class="font-bold text-red-400">魔功列表</div>
+            `;
+            
+            constants.DEMON_ARTS.forEach(art => {
+                output += `
+                    <div class="text-sm ml-2 mb-2">
+                        <span class="text-red-300">${art.name}</span> (威力: ×${art.power})
+                        <br><span class="text-xs text-gray-300">${art.description}</span>
+                        <br><span class="text-xs text-purple-300">魔业消耗: ${art.evilKarmaCost}, 副作用: ${art.sideEffect}</span>
+                    </div>
+                `;
+            });
+            
+            output += '</div>';
+            
+            document.getElementById('test-output').innerHTML = output;
+            
+        }).catch(error => {
+            document.getElementById('test-output').innerHTML = `<p style="color: red;">❌ 加载失败: ${error.message}</p>`;
+            console.error('加载失败:', error);
+        });
+    </script>
+</body>
+</html>
